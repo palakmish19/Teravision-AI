@@ -29,6 +29,13 @@ function resource(path: string, Item: Model<any>, schema: ZodTypeAny, writers: R
   });
 }
 const admin = [requireAuth, requireAdmin];
+api.patch('/shelters/:id', ...admin, async (req, res) => {
+  const { occupancy } = s.shelter.pick({ occupancy: true }).required().parse(req.body);
+  const updated = await Shelter.findOneAndUpdate(
+    { _id: req.params.id, capacity: { $gte: occupancy } }, { occupancy }, { new: true });
+  if (!updated) return void res.status(400).json({ error: 'Shelter not found or number is above capacity' });
+  res.json(updated);
+});
 resource('/shelters', Shelter, s.shelter, admin);
 resource('/risk-zones', RiskZone, s.riskZone, admin);
 resource('/alerts', Alert, s.alert, admin);

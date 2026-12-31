@@ -4,6 +4,8 @@ import MapPage from './pages/MapPage';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import ReportRoad from './pages/ReportRoad';
+import Shelters from './pages/Shelters';
+import Satellite from './pages/Satellite';
 import 'leaflet/dist/leaflet.css';
 import './index.css';
 
@@ -16,6 +18,8 @@ createRoot(document.getElementById('root')!).render(
         <strong>TerraVision AI</strong>
         <NavLink to="/" className={link}>Map</NavLink>
         <NavLink to="/dashboard" className={link}>Dashboard</NavLink>
+        <NavLink to="/satellite" className={link}>Satellite</NavLink>
+        <NavLink to="/shelters" className={link}>Shelters</NavLink>
         <NavLink to="/report" className={link}>Report road</NavLink>
         <NavLink to="/login" className={link}>Log in</NavLink>
       </header>
@@ -23,6 +27,8 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route path="/" element={<MapPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/satellite" element={<Satellite />} />
+          <Route path="/shelters" element={<Shelters />} />
           <Route path="/report" element={<ReportRoad />} />
           <Route path="/login" element={<Login />} />
         </Routes>

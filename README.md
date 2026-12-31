@@ -16,6 +16,7 @@
 | POST | /shelters, /risk-zones, /alerts | Admin |
 | POST | /road-reports | Logged in |
 | DELETE | /{resource}/:id | Admin |
+| PATCH | /shelters/:id `{occupancy}` | Admin |
 | GET | /shelters/nearby?lng=&lat=&maxMeters= | Public |
 | POST | /risk-zones/intersecting (GeoJSON LineString) | Public |
 | POST | /ai/predictions (header `x-api-key`) | AI service |
@@ -28,4 +29,4 @@ Coordinates are always `[longitude, latitude]`.
 To make an admin, set `role: "admin"` on your user in MongoDB and log in again.
 
 ## Not built yet
-Shelter management screen, Satellite monitoring, API tests.
+Shelter management screen, API tests, automatic change detection (AI engine).
