@@ -1,0 +1,17 @@
+.env
+.venv/
+!.env.example
+__pycache__/
+.pytest_cache/
+*.json.key
+*-key.json
+service-account*.json
+secrets/
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+node_modules/
+dist/
+build/
+*.pyc
+.DS_Store
